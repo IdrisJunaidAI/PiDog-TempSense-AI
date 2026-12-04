@@ -4,6 +4,22 @@
 
 ![GY906 soldering orientation and PiDog I2C signal map](GY906_WIRING.svg)
 
+## Photographic orientation references
+
+The following are actual user supplied photos of the project's installed PiDog electronics and uninstalled GY906. They are **not** proof of correct wiring, electrical continuity, solder quality or successful temperature measurement.
+
+![Robot HAT+ 5 visible in PiDog](../assets/photos/pidog_robot_hat_actual.jpg)
+
+*Figure 1. Installed Robot HAT+ 5 and visible expansion area. Existing cables should remain connected.*
+
+![SunFounder 6 DOF IMU and connectors](../assets/photos/pidog_imu_j2_actual.jpg)
+
+*Figure 2. Existing 6 DOF IMU with an apparently available connector. Confirm the labels and J2 physical contact orientation on the real board before wiring.*
+
+![Loose GY906 board and separate header](../assets/photos/gy906_sensor_header_actual.jpg)
+
+*Figure 3. GY906 infrared sensor with unsoldered four pin header. Header assembly and electrical verification are pending.*
+
 ## 1. Why the header has unequal pin lengths
 
 The supplied black four pin male header is **not defective**. The long exposed metal ends are intended to accept the female jumper sockets. The shorter ends normally pass through the four holes of the GY906 PCB and are soldered on the reverse side.
