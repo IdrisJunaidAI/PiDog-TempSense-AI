@@ -6,16 +6,20 @@
 
 > **Safety and scope:** This project reports infrared **surface** temperature, not human core temperature. It is not a medical device and does not diagnose fever. The simulation is functional. Live PiDog / GY906 operations require the exact hardware wiring and runtime to be validated on the robot.
 
-## Photographic evidence from the actual PiDog
+## PiDog in action: original ITAI 2374 photographs
 
-The following are **original photographs supplied during ITAI 2374 project discussions**, not manufacturer renders or simulated proof. They show the hardware before final GY906 integration.
+These are **actual photographs of the robot used in the course**, not stock images or renders. They document PiDog's existing mechanical and electronics platform before the GY906 temperature sensor is installed.
 
-| Existing Robot HAT+ 5 | Existing 6 DOF IMU and J2 connector | Purchased GY906 and separate header |
+![Actual PiDog assembled in the robotics laboratory](assets/photos/pidog_side_view_lab_actual.jpg)
+
+*Figure 1. Actual PiDog side profile showing the chassis, leg servos, cable routing and raised head.*
+
+| Actual Robot HAT+ 5 | Existing 6 DOF IMU | Purchased GY906 |
 | :---: | :---: | :---: |
-| ![User photo of PiDog Robot HAT](assets/photos/pidog_robot_hat_actual.jpg) | ![User photo of PiDog 6 DOF IMU](assets/photos/pidog_imu_j2_actual.jpg) | ![User photo of GY906 and loose four pin header](assets/photos/gy906_sensor_header_actual.jpg) |
-| Actual expansion electronics | Existing I2C IMU board | Sensor **not yet soldered or installed** |
+| ![Actual Robot HAT photo](assets/photos/pidog_robot_hat_actual.jpg) | ![Actual IMU connection photo](assets/photos/pidog_imu_j2_actual.jpg) | ![Actual GY906 breakout and unsoldered header](assets/photos/gy906_sensor_header_actual.jpg) |
+| Current expansion hardware | I2C shared bus candidate | **Not yet connected or verified** |
 
-See the [photographic evidence register](assets/PHOTO_EVIDENCE.md) for provenance, limitations and additional image placement.
+The [evidence register](assets/PHOTO_EVIDENCE.md) explains what these photographs support. Previous face tracking and motion work belongs to Lab 8; live temperature detection remains an upcoming integration and must be tested independently.
 
 ## ITAI 2374 Team 3 Lab 8: Actual PiDog demonstrations
 
@@ -34,7 +38,7 @@ The original Lab 8 evidence sheet supplied by the project owner documents **12 n
 
 **Evidence status:** These images are evidence of earlier ITAI 2374 Lab 8 exercises only. They are **not proof that the GY906 is wired, soldered, detected by I2C, or measuring temperature**.
 
-The owner has supplied an original Lab 8 image sheet. To include the actual image here at full resolution, upload `assets/photos/lab08_team3_evidence.webp` using GitHub's **Add file → Upload files**. The full image is not yet hosted in this repository. Do not substitute stock photography for this evidence.
+The complete Lab 8 composite sheet is archived as historical coursework evidence; the current repository displays representative genuine PiDog platform photographs above.
 
 ## First hardware operation: solder and wire the GY906
 
