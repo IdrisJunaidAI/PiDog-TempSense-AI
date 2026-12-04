@@ -6,6 +6,17 @@
 
 > **Safety and scope:** This project reports infrared **surface** temperature, not human core temperature. It is not a medical device and does not diagnose fever. The simulation is functional. Live PiDog / GY906 operations require the exact hardware wiring and runtime to be validated on the robot.
 
+## Photographic evidence from the actual PiDog
+
+The following are **original photographs supplied during ITAI 2374 project discussions**, not manufacturer renders or simulated proof. They show the hardware before final GY906 integration.
+
+| Existing Robot HAT+ 5 | Existing 6 DOF IMU and J2 connector | Purchased GY906 and separate header |
+| :---: | :---: | :---: |
+| ![User photo of PiDog Robot HAT](assets/photos/pidog_robot_hat_actual.jpg) | ![User photo of PiDog 6 DOF IMU](assets/photos/pidog_imu_j2_actual.jpg) | ![User photo of GY906 and loose four pin header](assets/photos/gy906_sensor_header_actual.jpg) |
+| Actual expansion electronics | Existing I2C IMU board | Sensor **not yet soldered or installed** |
+
+See the [photographic evidence register](assets/PHOTO_EVIDENCE.md) for provenance, limitations and additional image placement.
+
 ## First hardware operation: solder and wire the GY906
 
 **The loose 4-pin strip is intentional.** Insert its **shorter ends** through the GY906 board and solder them on the underside; keep the **longer ends exposed** for female jumper connectors. The label order on the GY906 is `VIN GND SCL SDA`.
