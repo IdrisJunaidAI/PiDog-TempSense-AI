@@ -1,39 +1,71 @@
-# PiDog HAT+ 5 and GY906 / MLX90614 wiring gate
+# GY906 wiring guide: solder the loose four pin header FIRST
 
-**DO NOT POWER THE CIRCUIT UNTIL ALL GATES PASS.**
+> **STOP BEFORE APPLYING POWER.** These instructions are for the Teyleten Robot GY906 / MLX90614 breakout shown in the project photographs and the SunFounder PiDog with Robot HAT+ 5 and 6 DOF IMU. The electrical connection is **proposed**, not physically tested on this exact robot.
 
-## Observed hardware
+![GY906 soldering orientation and PiDog I2C signal map](GY906_WIRING.svg)
 
-- Existing SunFounder Robot HAT+ 5 and 6 DOF IMU.
-- Spare IMU J2 appears accessible with markings GND, 3V3, SDA, SCL.
-- Purchased Teyleten GY906 breakout has VIN, GND, SCL, SDA labels.
-- Supplied four pin sensor header is unsoldered.
+## 1. Why the header has unequal pin lengths
 
-## Electrical map (signals, NOT physical order)
+The supplied black four pin male header is **not defective**. The long exposed metal ends are intended to accept the female jumper sockets. The shorter ends normally pass through the four holes of the GY906 PCB and are soldered on the reverse side.
 
-| PiDog I2C | GY906 breakout |
-| --- | --- |
-| GND | GND |
-| SCL | SCL |
-| SDA | SDA |
-| Verified supply | VIN |
+For a conventional assembly:
 
-**Important:** Breakout voltage and I2C pull-up voltage must be established from the exact board specification or bench measurements.
-The GY906 VIN marking is not proof it accepts 3.3 V. Never apply 5 V to Pi 3.3 V GPIO.
-The IMU connector and GY906 pin order differ. Check each conductor with continuity mode.
+1. Turn OFF PiDog and disconnect all power. Work on the **loose GY906 board away from the robot**.
+2. Identify the blue GY906 board holes labeled **VIN, GND, SCL, SDA**. Keep the board's labeled component side visible.
+3. Insert the **shorter metal ends** of the four pin strip through the holes from the labeled component side. The black plastic spacer rests on or near that side. The **longer metal ends project outward**, making space for the female Dupont connectors.
+4. Support the board level, turn it over carefully and **solder each of the four short ends on the underside**. Do not solder near PiDog's battery, camera, servo cables, or plastic chassis.
+5. Inspect the joints: four separate solder fillets, no bridges, no loose connections, and no lifted pads. Never rely on an unsoldered friction fit.
+6. If the header cannot be securely mounted in this orientation due to mechanical clearance, use a properly insulated wired connector professionally soldered to the GY906 pads instead. **Do not force the assembly.**
 
-## Safe assembly
+## 2. Wiring to the PiDog IMU spare connector
 
-1. Shut down PiDog and physically disconnect robot and external power.
-2. Solder the four-pin header or use a professionally terminated connector. Check for shorts.
-3. Identify IMU J2 orientation, verify connector size, measure each cable conductor end-to-end.
-4. Verify supply, I2C pull-ups, sensor default address and shared bus load.
-5. Secure cable away from every servo joint, body and head travel.
-6. Power on. Run `sudo i2cdetect -y 1` without disconnecting existing IMU.
-7. If 0x5A does not appear or existing devices disappear, power down and inspect.
+The existing IMU cable stays connected at **J1**. The spare **J2** is a proposed connection point on the same I2C bus; confirm available space and connector compatibility before use. The SunFounder IMU uses an **SH1.0 four contact connector**.
 
-## Mounting
+### Electrical signal mapping only
 
-Keep sensor field of view clear and thermally isolated from Pi/Robo HAT heat.
-Do not assume an ultrasonic sensor reading equals the sensor-to-forehead distance.
-The robot remains stationary for readings in the baseline implementation.
+| Purchased GY906 breakout | PiDog IMU J2 bus signal | Condition |
+| --- | --- | --- |
+| `VIN` | `3V3` | **Only if the particular GY906 breakout is verified to operate correctly from 3.3 V** |
+| `GND` | `GND` | Common ground |
+| `SCL` | `SCL` | I2C clock |
+| `SDA` | `SDA` | I2C data |
+
+**WARNING: This table is not a physical left-to-right connector pinout.** The IMU board has reversed label arrangements at opposite connectors, and cable wire colors are not standardized. Map every contact using the printed silkscreen and a multimeter continuity test. Do not assume that attaching four adjoining female connectors in their packaging order produces the correct mapping.
+
+Some GY906 boards include regulators and pullups; others differ. **A voltage regulator observed on the back is not proof of safe 3.3 V VIN operation or safe SDA/SCL pullup levels.** Verify exact specifications and power and signal voltages before connection. Never feed 5 V into PiDog's 3.3 V bus.
+
+## 3. Power-off electrical safety checklist
+
+- [ ] Soldered header is mechanically secure, with no shorts between adjacent contacts.
+- [ ] Actual connector fits J2 freely, without force or exposed loose contacts.
+- [ ] Exact cable conductor-to-contact continuity documented for all four signals.
+- [ ] Sensor supply voltage and I2C pullup levels verified for this breakout.
+- [ ] All power disconnected while making or changing electrical connections.
+- [ ] Existing IMU and other PiDog wiring left intact.
+- [ ] New wiring secured away from moving head and servo mechanisms.
+
+## 4. First power-on check
+
+Before installing the sensor, record existing I2C addresses:
+
+```bash
+sudo i2cdetect -y 1
+```
+
+After connecting a **verified and correctly wired** sensor, scan again:
+
+```bash
+sudo i2cdetect -y 1
+```
+
+The default MLX90614 address is typically `0x5A`. Existing devices should remain visible. If the sensor fails to appear or existing devices disappear, **power off**, inspect wiring, and do not continue to motor control.
+
+## 5. Mechanical mounting
+
+Mount the sensor on an insulated, secured bracket near the head. Keep the optical opening clear, route wiring with controlled slack, avoid motor and processor heat, and perform initial readings with PiDog stationary.
+
+## Reference documents
+
+- [SunFounder PiDog 6 DOF IMU](https://docs.sunfounder.com/projects/pidog/en/latest/hardware/cpn_6dof_imu.html)
+- [SunFounder PiDog documentation](https://docs.sunfounder.com/projects/pidog/en/latest/)
+- [Melexis MLX90614 product information](https://www.melexis.com/en/product/mlx90614/digital-plug-play-infrared-thermometer-to-can)
