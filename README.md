@@ -17,6 +17,25 @@ The following are **original photographs supplied during ITAI 2374 project discu
 
 See the [photographic evidence register](assets/PHOTO_EVIDENCE.md) for provenance, limitations and additional image placement.
 
+## ITAI 2374 Team 3 Lab 8: Actual PiDog demonstrations
+
+The original Lab 8 evidence sheet supplied by the project owner documents **12 numbered exercises** represented in grouped panels, including the following visible demonstrations:
+
+| Lab 8 exercise | What the photographs show | Relationship to TempSense AI |
+| --- | --- | --- |
+| Project 1: Wake Up | Resting and standing PiDog poses | Startup and safe positioning |
+| Projects 3–4: Patrol | Movement and overhead robot view | Existing motion capability and future supervised positioning |
+| Projects 5–6: Response / Rest / Be Picked Up | LED response and hand interaction | Existing interaction behaviors |
+| Project 7: Face Track | PiDog tracking a person | Relevant precursor to human alignment; **not yet integrated into TempSense AI** |
+| Project 8: Push Up | Lowered and raised robot poses | Demonstrates programmed joint actions |
+| Projects 9–10: Howling / Balance | Sound and stable posture | Voice/audio and stationary sensing context |
+| Project 11: Play PiDog with Keyboard | Interactive robot control | Operator control and safety concepts |
+| Project 13: Ball Track | Ball in view and tracking | Vision tracking evidence, not human temperature detection |
+
+**Evidence status:** These images are evidence of earlier ITAI 2374 Lab 8 exercises only. They are **not proof that the GY906 is wired, soldered, detected by I2C, or measuring temperature**.
+
+The owner has supplied an original Lab 8 image sheet. To include the actual image here at full resolution, upload `assets/photos/lab08_team3_evidence.webp` using GitHub's **Add file → Upload files**. The full image is not yet hosted in this repository. Do not substitute stock photography for this evidence.
+
 ## First hardware operation: solder and wire the GY906
 
 **The loose 4-pin strip is intentional.** Insert its **shorter ends** through the GY906 board and solder them on the underside; keep the **longer ends exposed** for female jumper connectors. The label order on the GY906 is `VIN GND SCL SDA`.
