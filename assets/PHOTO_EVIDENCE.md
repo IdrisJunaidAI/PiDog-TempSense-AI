@@ -24,6 +24,12 @@ The owner supplied the following additional project photos, available in the acc
 
 Additional Lab 2 assembly photos were identified in the earlier course report as `IMG_3215.jpeg` through `IMG_3225.jpeg`, but the standalone original files could not be retrieved. They are **not** silently replaced with invented or third party photographs.
 
+## Lab 8 evidence sheet and historical robotics demonstrations
+
+The original Team 3 Lab 8 composite image contains grouped photographs of PiDog's wake up, patrol, response and rest, face tracking, push up, howling and balance, keyboard control, and ball tracking exercises.
+
+**Status:** Original screenshot received in project conversation; not yet uploaded to GitHub. The exact image is packaged for manual upload as `assets/photos/lab08_team3_evidence.webp`. Its presence will support the earlier coursework, but it must not be labeled as a completed TempSense sensor experiment.
+
 ## Rules for future evidence
 
 1. Record the source lab and date when known. Do not guess missing timestamps.
