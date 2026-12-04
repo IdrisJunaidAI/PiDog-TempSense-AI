@@ -1,0 +1,112 @@
+# PiDog TempSense AI
+
+**A professionally structured educational contactless infrared surface temperature prototype for SunFounder PiDog V2 / Raspberry Pi 5 and the GY906 MLX90614 module.**
+
+![Status](https://img.shields.io/badge/status-software%20prototype-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![Ethics](https://img.shields.io/badge/use-educational%20only-orange)
+
+> **Safety and scope:** This project reports infrared **surface** temperature, not human core temperature. It is not a medical device and does not diagnose fever. The simulation is functional. Live PiDog / GY906 operations require the exact hardware wiring and runtime to be validated on the robot.
+
+## Features
+
+- Reproducible deterministic **simulation mode** with no hardware dependencies.
+- A modular, I2C based GY906/MLX90614 temperature driver.
+- Ten-sample acquisition with median, variation checks and explicit REPEAT status.
+- Conservative PiDog adapter reusing SunFounder API for ultrasonic proximity and software stop.
+- No autonomous locomotion or automatic approach. Robot remains stationary for acquisition.
+- Optional **localhost-only** Flask dashboard with measure, stop, reset, status.
+- Automated tests and GitHub Actions CI.
+- An electrical wiring gate and verification checklist.
+- No facial recognition, personal photographs, cloud logging or clinical interpretation.
+
+## Quick start on laptop (safe simulation)
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[web,test]'
+python -m pytest -q
+tempsense --mode sim
+tempsense --mode sim --web
+```
+
+Open `http://127.0.0.1:5050`. The dashboard exposes controls **only on localhost**, intentionally not over the network.
+
+Windows PowerShell: `.venv\Scripts\Activate.ps1` instead of `source .venv/bin/activate`.
+
+## Raspberry Pi 5 sensor bench test
+
+1. Read [hardware/WIRING.md](hardware/WIRING.md) first. Solder the header and verify the exact module supply and I2C levels.
+2. Do not unplug the existing IMU. Do not disturb the Robot HAT servo connections.
+3. Confirm base PiDog works and check baseline bus addresses before making changes.
+4. On the Pi, inside a Python virtual environment:
+
+```bash
+sudo apt update
+sudo apt install -y i2c-tools python3-venv
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python -m pip install -e '.[hardware,web,test]'
+sudo i2cdetect -y 1
+python -m tempsense.cli --mode sensor
+```
+
+The sensor bench mode uses a *simulated* safe distance and **does not validate real-world target positioning**. The temperature, if read, comes from the hardware MLX90614. Clearly label this mixed bench mode when presenting evidence.
+
+## Full stationary PiDog integration
+
+Only after the sensor has passed I2C electrical, temperature, and compatibility checks:
+
+```bash
+# Confirm official SunFounder `pidog` package is available in the same Python environment.
+python -c 'from pidog import Pidog; print("SunFounder import OK")'
+python -m tempsense.cli --mode pidog
+```
+
+**Never install a second arbitrary package called `pidog` over a working SunFounder setup.** Follow the official installed examples and Python environment for your specific PiDog image.
+
+On hardware, use a second authorized terminal or existing robot kill switch to interrupt power if a mechanical problem occurs. `--web` adds a dashboard but it cannot replace a physical stop.
+
+## System architecture
+
+```text
+GY906 infrared thermopile ── I2C ─┐
+                                   ├── Raspberry Pi 5 ── validation ── local dashboard
+PiDog ultrasonic distance ────────┘           │
+                                    official PiDog stationary stop interface
+```
+
+## CLI modes
+
+| Mode | Temperature | Distance | Motors | Suitable for |
+| --- | --- | --- | --- | --- |
+| `sim` | simulated | simulated | simulated | tests, classroom demo of UI |
+| `sensor` | real GY906 | simulated | none | isolated sensor bench test |
+| `pidog` | real GY906 | real ultrasonic | sends stop commands, no locomotion | physical integration validation |
+
+## Limitations and development roadmap
+
+- Camera face detection, automatic alignment, TTS and ROS 2 are **future enhancements**. They are not claimed implemented here.
+- Additional calibration, thermal drift, and IR field of view testing required.
+- The baseline expects human target positioning in front of a stationary robot.
+- The software stop is not a safety-rated emergency stop.
+- The web server must remain on localhost unless authentication, authorization and physical safety controls are engineered and independently reviewed.
+
+## Academic delivery
+
+- [Verification and validation plan](docs/VALIDATION_PLAN.md)
+- [Ethics and human interaction](docs/ETHICS.md)
+- [Hardware wiring and installation](hardware/WIRING.md)
+- Code and simulation test evidence must be clearly separated from physical hardware results.
+
+## References and attribution
+
+- [SunFounder PiDog documentation](https://docs.sunfounder.com/projects/pidog/en/latest/)
+- [SunFounder PiDog GitHub](https://github.com/sunfounder/pidog)
+- [Adafruit MLX90614 Python implementation](https://github.com/adafruit/Adafruit_CircuitPython_MLX90614)
+- [Existing temperature monitoring concept](https://github.com/IdrisJunaidAI/contactless-body-temperature-monitoring-using-raspberry-pi-)
+
+Original integration code in this repository is independently authored for this project; third party SDKs and examples remain under their original licenses.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

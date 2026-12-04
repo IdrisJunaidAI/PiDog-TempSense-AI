@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pidog-tempsense-ai"
+version = "0.1.0"
+description = "Educational PiDog contactless infrared surface temperature monitoring prototype"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+hardware = ["smbus2>=0.4.3"]
+web = ["Flask>=3.0,<4"]
+vision = ["opencv-python>=4.8"]
+test = ["pytest>=8,<10", "ruff>=0.8,<1"]
+all = ["smbus2>=0.4.3", "Flask>=3.0,<4", "pytest>=8,<10", "ruff>=0.8,<1"]
+
+[project.scripts]
+tempsense = "tempsense.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+tempsense = ["templates/*.html"]
