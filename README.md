@@ -6,6 +6,16 @@
 
 > **Safety and scope:** This project reports infrared **surface** temperature, not human core temperature. It is not a medical device and does not diagnose fever. The simulation is functional. Live PiDog / GY906 operations require the exact hardware wiring and runtime to be validated on the robot.
 
+## First hardware operation: solder and wire the GY906
+
+**The loose 4-pin strip is intentional.** Insert its **shorter ends** through the GY906 board and solder them on the underside; keep the **longer ends exposed** for female jumper connectors. The label order on the GY906 is `VIN GND SCL SDA`.
+
+![GY906 sensor header orientation and proposed PiDog wiring](hardware/GY906_WIRING.svg)
+
+**Do not connect or energize the sensor until its supply voltage, I2C voltage, connector fit and every cable conductor have been verified.** Keep the existing IMU connected. The IMU's spare J2 connector is the proposed I2C expansion point.
+
+Read the full [soldering and wiring procedure](hardware/WIRING.md) before attempting hardware installation.
+
 ## Features
 
 - Reproducible deterministic **simulation mode** with no hardware dependencies.
