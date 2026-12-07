@@ -52,7 +52,7 @@ The instructor weights Technical Implementation 30%, Innovation and Design 25%, 
 
 ## Source and team credit
 
-* [Original module presentation](https://docs.sunfounder.com/projects/pidog/en/latest/) is the course-specific assignment provided by the instructor. (Instructor presentation was uploaded directly to the course project.)
+* Houston Community College. *Module 15 & 16: Final Project Work & Presentation*. Course slide presentation uploaded by the instructor, 2026.
 * [SunFounder PiDog docs](https://docs.sunfounder.com/projects/pidog/en/latest/)
 * [Melexis MLX90614 product and datasheet](https://www.melexis.com/en/product/MLX90614/Digital-Plug-and-Play-Infrared-Thermometer-TO-Can)
 * [Armani Roblero Robotics Portfolio](https://github.com/aarm3-bit/Armani-Roblero-Robotics-Portfolio)
