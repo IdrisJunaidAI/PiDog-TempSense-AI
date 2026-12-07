@@ -30,6 +30,16 @@ The original Team 3 Lab 8 composite image contains grouped photographs of PiDog'
 
 **Status:** Original screenshot received in project conversation; not yet uploaded to GitHub. The exact image is packaged for manual upload as `assets/photos/lab08_team3_evidence.webp`. Its presence will support the earlier coursework, but it must not be labeled as a completed TempSense sensor experiment.
 
+## Temperature acquisition evidence, December 2026
+
+A terminal screenshot shared by the project owner shows a Raspberry Pi `i2cget` word response of `0x399a` at device `0x5A`, object register `0x07`, followed by repeated Celsius and Fahrenheit measurements from `temperature_test.py`.
+
+- [Figure recreated from values visible in the screenshot](../assets/temperature_measurement_transcription.svg)
+- [Measurement provenance, raw transcription and limitations](../docs/EXPERIMENTAL_TEMPERATURE_EVIDENCE.md)
+- [Team video evidence folder](https://drive.google.com/drive/folders/16Y5A9btu2KNmkTWei4IUS7WjdrwOYUC8)
+
+**Source fidelity:** The SVG is a chart reconstructed from observed terminal values, not the original uploaded photograph. The actual terminal screenshot has not been committed as a binary image; redact private network addresses and unrelated screen content before uploading the original, then place it at `assets/photos/temperature_terminal_original.webp`.
+
 ## Rules for future evidence
 
 1. Record the source lab and date when known. Do not guess missing timestamps.
