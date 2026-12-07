@@ -178,6 +178,9 @@ Original integration code in this repository is independently authored for this 
 ## Maintainer and contact
 
 **Idris Junaid** | Houston Community College | ITAI 2374  
+[![LinkedIn: Connect with Idris Junaid](https://img.shields.io/badge/LinkedIn-Connect%20with%20Idris%20Junaid-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/idris-junaid-045b1b1bb/)  
+[![School email: idris.junaid@hccs.edu](https://img.shields.io/badge/Email-idris.junaid%40hccs.edu-334155?logo=gmail&logoColor=white)](mailto:idris.junaid@hccs.edu)
+
 **LinkedIn:** [Connect with Idris Junaid](https://www.linkedin.com/in/idris-junaid-045b1b1bb/)  
 **School email:** [idris.junaid@hccs.edu](mailto:idris.junaid@hccs.edu)
 
