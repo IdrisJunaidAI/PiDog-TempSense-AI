@@ -6,9 +6,31 @@
 
 > **Safety and scope:** This project reports infrared **surface** temperature, not human core temperature. It is not a medical device and does not diagnose fever. The simulation is functional. Live PiDog / GY906 operations require the exact hardware wiring and runtime to be validated on the robot.
 
+## Course project and team collaboration
+
+**Houston Community College | ITAI 2374 Robotics Systems and Applications | Team 3**
+
+This repository is Idris Junaid's maintained implementation and evidence portfolio for **PiDog TempSense AI**, an educational contactless infrared **surface temperature** monitoring prototype. It integrates the robotics platform built and exercised throughout the course with the additional GY906 / MLX90614 infrared sensing workflow.
+
+The contactless temperature project was developed collaboratively by **Armani Roblero Mejia, Idris Junaid, Ibrahim and Esbeide**, as documented in the [original team repository](https://github.com/aarm3-bit/Armani-Roblero-Robotics-Portfolio). Earlier PiDog labs are shared course background; this repository separately tracks implementation and verification of TempSense features.
+
+[Team development portfolio](https://github.com/aarm3-bit/Armani-Roblero-Robotics-Portfolio) · [Collaboration and attribution](docs/TEAM_COLLABORATION.md) · [Team experiment videos on Google Drive](https://drive.google.com/drive/folders/16Y5A9btu2KNmkTWei4IUS7WjdrwOYUC8)
+
+## Live temperature sensor evidence
+
+A recent terminal capture shows **a successful direct I²C word read from sensor address `0x5A`, register `0x07`**, returning `0x399a`. For the standard MLX90614 object register conversion this corresponds to approximately **21.77°C**. The accompanying Python terminal output displays changing temperature values in Celsius and Fahrenheit, including values around **21.79°C through 27.79°C**.
+
+This is meaningful evidence of infrared sensor communication and data acquisition even though an earlier `i2cdetect` scan did not show `0x5A`. It is **not** evidence of calibrated body temperature accuracy, simultaneous face tracking, or autonomous PiDog sensing.
+
+![Temperature readings transcribed from supplied terminal evidence](assets/temperature_measurement_transcription.svg)
+
+*Figure: Engineering visualization transcribed from the supplied terminal screenshot. Not an original screenshot, full raw data log, or clinical validation.*
+
+[Read experimental evidence and calculations](docs/EXPERIMENTAL_TEMPERATURE_EVIDENCE.md) · [Watch ice water temperature test](https://drive.google.com/file/d/1vWDIUuGVGOwy5Y_-IUNZt9GbPevOsZxU/view?usp=drivesdk) · [Watch second team experiment](https://drive.google.com/file/d/1tHU19R8QLUXmfmLrgxMEoRftsMpUE3f5/view?usp=drivesdk)
+
 ## PiDog in action: original ITAI 2374 photographs
 
-These are **actual photographs of the robot used in the course**, not stock images or renders. They document PiDog's existing mechanical and electronics platform before the GY906 temperature sensor is installed.
+These are **actual photographs of the robot used in the course**, not stock images or renders. They document PiDog's existing mechanical and electronics platform as captured during earlier course activities; the sensor was subsequently soldered and tested separately.
 
 ![Actual PiDog assembled in the robotics laboratory](assets/photos/pidog_side_view_lab_actual.jpg)
 
@@ -17,9 +39,9 @@ These are **actual photographs of the robot used in the course**, not stock imag
 | Actual Robot HAT+ 5 | Existing 6 DOF IMU | Purchased GY906 |
 | :---: | :---: | :---: |
 | ![Actual Robot HAT photo](assets/photos/pidog_robot_hat_actual.jpg) | ![Actual IMU connection photo](assets/photos/pidog_imu_j2_actual.jpg) | ![Actual GY906 breakout and unsoldered header](assets/photos/gy906_sensor_header_actual.jpg) |
-| Current expansion hardware | I2C shared bus candidate | **Not yet connected or verified** |
+| Current expansion hardware | I2C shared bus candidate | Earlier photo shows **unsoldered sensor**, not its current state |
 
-The [evidence register](assets/PHOTO_EVIDENCE.md) explains what these photographs support. Previous face tracking and motion work belongs to Lab 8; live temperature detection remains an upcoming integration and must be tested independently.
+The [evidence register](assets/PHOTO_EVIDENCE.md) explains what these photographs support. Previous face tracking and motion work belongs to Lab 8; the sensor has now produced terminal readings, while complete autonomous human temperature detection remains unverified.
 
 ## ITAI 2374 Team 3 Lab 8: Actual PiDog demonstrations
 
@@ -42,11 +64,11 @@ The complete Lab 8 composite sheet is archived as historical coursework evidence
 
 ## First hardware operation: solder and wire the GY906
 
-**The loose 4-pin strip is intentional.** Insert its **shorter ends** through the GY906 board and solder them on the underside; keep the **longer ends exposed** for female jumper connectors. The label order on the GY906 is `VIN GND SCL SDA`.
+**Historical installation instruction:** The supplied 4-pin header arrived loose and was subsequently soldered to the GY906. Verify actual solder quality and cable continuity before modifying connections. The label order on the GY906 is `VIN GND SCL SDA`.
 
 ![GY906 sensor header orientation and proposed PiDog wiring](hardware/GY906_WIRING.svg)
 
-**Do not connect or energize the sensor until its supply voltage, I2C voltage, connector fit and every cable conductor have been verified.** Keep the existing IMU connected. The IMU's spare J2 connector is the proposed I2C expansion point.
+**Current electrical status:** A user-supplied terminal screenshot supports actual GY906 register communication. Supply compatibility, connector security, and stable operation alongside all PiDog subsystems still require documented verification. Keep the existing IMU connection intact.
 
 Read the full [soldering and wiring procedure](hardware/WIRING.md) before attempting hardware installation.
 
@@ -140,6 +162,8 @@ PiDog ultrasonic distance ────────┘           │
 - [Verification and validation plan](docs/VALIDATION_PLAN.md)
 - [Ethics and human interaction](docs/ETHICS.md)
 - [Hardware wiring and installation](hardware/WIRING.md)
+- [Experimental temperature evidence](docs/EXPERIMENTAL_TEMPERATURE_EVIDENCE.md)
+- [Team contribution and source attribution](docs/TEAM_COLLABORATION.md)
 - Code and simulation test evidence must be clearly separated from physical hardware results.
 
 ## References and attribution
@@ -150,6 +174,12 @@ PiDog ultrasonic distance ────────┘           │
 - [Existing temperature monitoring concept](https://github.com/IdrisJunaidAI/contactless-body-temperature-monitoring-using-raspberry-pi-)
 
 Original integration code in this repository is independently authored for this project; third party SDKs and examples remain under their original licenses.
+
+## Maintainer and contact
+
+**Idris Junaid** | Houston Community College | ITAI 2374  
+**LinkedIn:** [Connect with Idris Junaid](https://www.linkedin.com/in/idris-junaid-045b1b1bb/)  
+**School email:** [idris.junaid@hccs.edu](mailto:idris.junaid@hccs.edu)
 
 ## License
 
