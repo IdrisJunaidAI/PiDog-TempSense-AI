@@ -6,6 +6,12 @@
 
 > **Safety and scope:** This project reports infrared **surface** temperature, not human core temperature. It is not a medical device and does not diagnose fever. The simulation is functional. Live PiDog / GY906 operations require the exact hardware wiring and runtime to be validated on the robot.
 
+## Final project submission and presentation
+
+The ITAI 2374 final examination requires a **4 to 6 page report**, a **10 to 12 slide presentation**, a **2 to 5 minute live-system demonstration video**, and a short ethical reflection. A five-page technical report, a twelve-slide presentation with speaker notes, a one-page ethical reflection and a demonstration storyboard have been prepared for the course submission. The actual demonstration recording and integrated robot validation are not claimed complete.
+
+[View final examination delivery checklist and technical evidence](docs/FINAL_EXAM_PROJECT.md).
+
 ## Course project and team collaboration
 
 **Houston Community College | ITAI 2374 Robotics Systems and Applications | Team 3**
